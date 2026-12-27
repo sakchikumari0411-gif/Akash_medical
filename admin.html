@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akash Medicals — Admin Dashboard</title>
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body class="admin-body">
+  <main class="admin-shell" id="admin-login">
+    <form class="admin-login-card" id="login-form">
+      <div class="brand"><span class="brand-mark">A+</span><span>Akash Medicals</span></div>
+      <p class="eyebrow">Secure administration</p><h1>Welcome back</h1>
+      <label>Email<input id="email" type="email" autocomplete="username" required></label>
+      <label>Password<input id="password" type="password" autocomplete="current-password" required></label>
+      <p id="login-error" class="admin-error" hidden></p>
+      <button class="button button-primary" type="submit">Sign in</button>
+      <small>Demo credentials are configured through server environment variables.</small>
+    </form>
+  </main>
+  <main class="admin-dashboard" id="admin-dashboard" hidden>
+    <aside class="admin-sidebar"><div class="brand"><span class="brand-mark">A+</span><span>Akash Medicals</span></div><nav><a class="active" href="#overview">Overview</a><a href="#stock-manager">Medicine stock</a><a href="#upload">Stock upload</a></nav><button id="logout" type="button">Sign out</button></aside>
+    <section class="admin-content">
+      <header><div><p class="eyebrow">Store administration</p><h1>Dashboard overview</h1></header>
+      <div class="admin-kpis" id="overview"><article><span>Medicines</span><strong id="total-medicines">—</strong></article><article><span>In stock</span><strong id="in-stock">—</strong></article><article><span>Low stock</span><strong id="low-stock">—</strong></article><article><span>Out of stock</span><strong id="out-stock">—</strong></article></div>
+      <section class="admin-panel" id="stock-manager"><div class="admin-panel-head"><div><p class="eyebrow">Inventory</p><h2>Medicine stock</h2></div><span class="demo-tag">Seven-day review reminder</span></div><div class="admin-table-wrap"><table><thead><tr><th>Medicine</th><th>Strength</th><th>Form</th><th>Status</th><th>Updated</th></tr></thead><tbody id="admin-medicine-body"></tbody></table></div></section>
+      <section class="admin-panel" id="upload"><div class="admin-panel-head"><div><p class="eyebrow">CSV / Excel import</p><h2>Upload medicine inventory</h2></div></div><p>Required columns: <strong>Medicine Name</strong>, <strong>Dosage / Strength</strong>, <strong>Medicine Form</strong>, <strong>Availability Status</strong>. Optional: <strong>Last Updated</strong>.</p><form id="upload-form" class="upload-form"><input id="stock-file" type="file" accept=".csv,.xls,.xlsx" required><button class="button button-primary" type="submit">Validate and upload</button></form><div id="upload-result"></div></section>
+    </section>
+  </main>
+  <script>
+  const login=document.querySelector("#login-form"), dashboard=document.querySelector("#admin-dashboard"), loginShell=document.querySelector("#admin-login");
+  const token=localStorage.getItem("akash_admin_token");
+  async function loadDashboard(){const r=await fetch("/api/admin/dashboard",{headers:{Authorization:"Bearer "+token}});if(r.status===401){localStorage.removeItem("akash_admin_token");location.reload();return;}const d=await r.json();loginShell.hidden=true;dashboard.hidden=false;document.querySelector("#total-medicines").textContent=d.summary.medicineCount;document.querySelector("#in-stock").textContent=d.summary.inStock;document.querySelector("#low-stock").textContent=d.summary.lowStock;document.querySelector("#out-stock").textContent=d.summary.outOfStock;document.querySelector("#admin-medicine-body").innerHTML=d.medicines.map(m=>`<tr><td><strong>${m.name}</strong></td><td>${m.strength||"—"}</td><td>${m.form}</td><td>${m.availability}</td><td>${m.updated||"—"}</td></tr>`).join("")}
+  login.addEventListener("submit",async e=>{e.preventEvent?.();e.preventDefault();const error=document.querySelector("#login-error");error.hidden=true;const r=await fetch("/api/admin/login",{method:"POST",headers:{Content-Type:"application/json"},body:JSON.stringify({email:document.querySelector("#email").value,password:document.querySelector("#password").value})});const d=await r.json();if(!r.ok){error.textContent=d.message||"Unable to sign in.";error.hidden=false;return}localStorage.setItem("akash_admin_token",d.token);location.reload()});
+  document.querySelector("#logout").addEventListener("click",()=>{localStorage.removeItem("akash_admin_token");location.reload()});
+  document.querySelector("#upload-form").addEventListener("submit",async e=>{e.preventDefault();const file=document.querySelector("#stock-file").files[0];if(!file)return;const form=new FormData();form.append("file",file);const r=await fetch("/api/admin/medicines/upload",{method:"POST",headers:{Authorization:"Bearer "+localStorage.getItem("akash_admin_token")},body:form});const d=await r.json();const box=document.querySelector("#upload-result");if(!r.ok){box.innerHTML=`<p class="upload-error">${d.message}</p>`;return}box.innerHTML=`<p class="upload-success">Imported ${d.summary.uploaded} valid rows; rejected ${d.summary.rejected} rows.</p>${d.rejected.map(x=>`<p class="upload-error">Row ${x.row}: ${x.errors.join(" ")}</p>`).join("")}`;loadDashboard()});
+  if(token)loadDashboard();
+  </script>
+</body>
+</html>

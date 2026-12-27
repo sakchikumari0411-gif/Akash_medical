@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Performance diagnosis demo</title>
+    <meta name="description" content="A standalone performance diagnosis demo for a slow mobile experience.">
+    <meta name="theme-color" content="#07121f">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body data-page="home">
+    <div data-component="header"></div>
+    <main id="main-content">
+      <section class="hero">
+        <div class="container">
+          <h1>Mobile performance diagnosis and rebuild</h1>
+          <p class="section-copy">The demo below compares a heavy, image-first layout to a lighter, content-first layout that removes render-blocking weight from the initial viewport.</p>
+          <div class="demo-shell">
+            <article class="demo-card card before">
+              <span class="badge">Before</span>
+              <h2>Heavy hero section</h2>
+              <p>Large background video, oversized imagery, and multiple third-party scripts delay the first meaningful paint on mobile.</p>
+              <img src="/assets/hero-graphic.svg" alt="Large visual treatment" style="border-radius:1rem; margin-top:1rem">
+            </article>
+            <article class="demo-card card after">
+              <span class="badge">After</span>
+              <h2>Lean hero section</h2>
+              <p>Optimized markup, a single lightweight image, and reduced script work improve the initial experience without sacrificing clarity.</p>
+              <img src="/assets/icon.svg" alt="Optimized icon treatment" style="width:140px; margin-top:1rem; border-radius:1rem">
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="section">
+        <div class="container">
+          <h2 class="section-title">Recommended fixes</h2>
+          <div class="grid-3">
+            <article class="feature-card card">
+              <h3>1. Reduce initial payload</h3>
+              <p>Remove heavy hero media and defer non-critical scripts until interaction.</p>
+            </article>
+            <article class="feature-card card">
+              <h3>2. Compress and lazy-load assets</h3>
+              <p>Prefer responsive images and avoid shipping oversized visuals above the fold.</p>
+            </article>
+            <article class="feature-card card">
+              <h3>3. Keep layout stable</h3>
+              <p>Reserve space for images and avoid layout shifts that hurt Core Web Vitals.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+    <div data-component="footer"></div>
+    <script src="/app.js"></script>
+  </body>
+</html>

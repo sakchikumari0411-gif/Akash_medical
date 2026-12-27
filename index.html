@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Akash Medicals — Trusted Pharmacy in Gorakhpur</title>
+  <meta name="description" content="Akash Medicals pharmacy information, medicine stock and contact details in Betiahata, Shastri Chowk Road, Gorakhpur.">
+  <meta name="theme-color" content="#087653">
+  <link rel="canonical" href="https://akashmedicals.example/">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="icon" href="/assets/icon.svg" type="image/svg+xml">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Pharmacy","name":"Akash Medicals","telephone":"+91 79056 40340","address":{"@type":"PostalAddress","streetAddress":"Betiahata, Shastri Chowk Road","addressLocality":"Gorakhpur","addressRegion":"Uttar Pradesh","addressCountry":"IN"},"aggregateRating":{"@type":"AggregateRating","ratingValue":"5.0","reviewCount":"35"}}</script>
+</head>
+<body data-page="home">
+  <div data-component="header"></div>
+  <main id="main-content">
+    <section class="hero" id="home">
+      <div class="hero-orb orb-one"></div><div class="hero-orb orb-two"></div>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="trust-chip"><span class="status-dot"></span> Serving the Gorakhpur community</div>
+          <h1>Your Trusted Healthcare Partner in <span>Gorakhpur</span></h1>
+          <p>Access verified pharmacy information and check medicine availability at Akash Medicals.</p>
+          <div class="hero-rating"><strong>★★★★★</strong><span>5.0/5</span><small>35 Justdial ratings</small></div>
+          <div class="hero-actions">
+            <a class="button button-primary" href="tel:+917905640340">Call store</a>
+            <a class="button button-whatsapp" href="https://wa.me/917905640340" target="_blank" rel="noreferrer">WhatsApp</a>
+            <a class="button button-secondary" href="#stock">Check medicine stock</a>
+          </div>
+          <p class="hero-location"><strong>Akash Medicals</strong><br>Betiahata, Shastri Chowk Road, Gorakhpur, Uttar Pradesh</p>
+        </div>
+        <div class="medical-visual" aria-label="Animated medical cross and medicine capsules">
+          <canvas id="medical-three" aria-hidden="true"></canvas>
+          <div class="visual-ring ring-one"></div><div class="visual-ring ring-two"></div>
+          <div class="cross-3d"><span class="cross-v"></span><span class="cross-h"></span></div>
+          <div class="capsule capsule-one"><span></span></div><div class="capsule capsule-two"><span></span></div>
+          <div class="orbit-dot dot-one"></div><div class="orbit-dot dot-two"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="container about-grid">
+        <div><p class="eyebrow">About Akash Medicals</p><h2>Care you can reach. Information you can trust.</h2></div>
+        <div class="about-copy"><p>Akash Medicals is a retail pharmacy serving Betiahata and surrounding neighbourhoods of Gorakhpur. We aim to make pharmacy information easier to find and help customers connect with the store before visiting.</p><p>This demo presents stock and licence information as supplied or marked for verification. It does not replace direct confirmation with the pharmacy.</p></div>
+      </div>
+    </section>
+
+    <section class="section licence-section" id="licence">
+      <div class="container">
+        <div class="section-heading"><p class="eyebrow">Transparency</p><h2>Drug licence details</h2><span class="demo-tag">Demo information</span></div>
+        <article class="licence-card">
+          <div class="licence-brand"><div class="brand-mark">A+</div><div><strong>Akash Medicals</strong><small>Licence information</small></div></div>
+          <dl class="licence-grid">
+            <div><dt>Firm name</dt><dd>Akash Medicals</dd></div><div><dt>Drug licence form 20</dt><dd>[Licence number — Demo]</dd></div><div><dt>Form 20 validity</dt><dd>[Validity date — To be confirmed]</dd></div><div><dt>Drug licence form 21</dt><dd>[Licence number — Demo]</dd></div><div><dt>Form 21 validity</dt><dd>[Validity date — To be confirmed]</dd></div><div><dt>Licence holder name</dt><dd>[Licence holder name — To be confirmed]</dd></div><div class="licence-wide"><dt>Licensed premises address</dt><dd>Betiahata, Shastri Chowk Road, Gorakhpur, Uttar Pradesh</dd></div>
+          </dl>
+          <p class="sample-note">All licence records shown here are placeholders and must be verified against original documents before public use.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="pharmacist">
+      <div class="container pharmacist-grid">
+        <div class="pharmacist-photo"><div class="photo-placeholder"><span>A</span></div><span class="demo-tag">Photo placeholder</span></div>
+        <div class="pharmacist-copy"><p class="eyebrow">Registered pharmacist</p><h2>Professional details</h2><dl><div><dt>Name</dt><dd>[Pharmacist name — To be confirmed]</dd></div><div><dt>Registration number</dt><dd>[Registration number — Demo]</dd></div><div><dt>Status</dt><dd>Details awaiting verification</dd></div></dl><p class="sample-note">Additional registered pharmacist records can be managed from the admin dashboard.</p></div>
+      </div>
+    </section>
+
+    <section class="section stock-section" id="stock">
+      <div class="container">
+        <div class="section-heading"><div><p class="eyebrow">Live availability</p><h2>Medicine stock</h2></div><span class="updated-label" id="stock-updated">Last updated: Demo data</span></div>
+        <div class="stock-toolbar"><label class="search-box"><span class="sr-only">Search medicines</span><input id="medicine-search" type="search" placeholder="Search medicine name…"></label><select id="availability-filter" aria-label="Filter by availability"><option value="all">All availability</option><option>In Stock</option><option>Low Stock</option><option>Out of Stock</option></select><select id="form-filter" aria-label="Filter by medicine form"><option value="all">All forms</option><option>Tablet</option><option>Sachet</option><option>Capsule</option></select></div>
+        <div class="stock-table-wrap"><table class="stock-table"><thead><tr><th>Medicine name</th><th>Strength</th><th>Form</th><th>Availability</th><th>Last updated</th></tr></thead><tbody id="stock-body"></tbody></table></div>
+        <div class="stock-cards" id="stock-cards"></div>
+        <p class="stock-notice">Medicine availability may change. Please contact the store to confirm stock. Prescription medicines require a valid prescription.</p>
+      </div>
+    </section>
+
+    <section class="section qr-section" id="counter">
+      <div class="container qr-grid">
+        <div><p class="eyebrow">Quick information access</p><h2>Scan at the Counter</h2><p>Scan the QR code to access pharmacy licence information, registered pharmacist details and current medicine stock.</p><button class="button button-primary" id="download-qr" type="button">Download QR code</button></div>
+        <div class="qr-card"><div id="qr-preview" class="qr-preview"><div class="qr-placeholder">AKASH<br>MEDICALS</div></div><strong>Akash Medicals</strong><small>Betiahata · Gorakhpur</small></div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container contact-grid">
+        <div><p class="eyebrow">Visit or contact</p><h2>We’re easy to find</h2><p><strong>Akash Medicals</strong><br>Betiahata, Shastri Chowk Road, Gorakhpur, Uttar Pradesh</p><p><strong>Phone</strong><br><a href="tel:+917905640340">+91 79056 40340</a></p><p><strong>Opening hours</strong><br>[Please confirm opening hours]</p><div class="hero-actions"><a class="button button-primary" href="tel:+917905640340">Call store</a><a class="button button-whatsapp" href="https://wa.me/917905640340" target="_blank" rel="noreferrer">WhatsApp</a></div></div>
+        <div class="map-card"><iframe title="Akash Medicals location in Gorakhpur" loading="lazy" src="https://www.google.com/maps?q=Betiahata%20Shastri%20Chowk%20Road%20Gorakhpur&output=embed"></iframe></div>
+      </div>
+    </section>
+  </main>
+  <div data-component="footer"></div>
+  <script src="/app.js"></script>
+  <script type="module" src="/medical-three.js"></script>
+</body>
+</html>
